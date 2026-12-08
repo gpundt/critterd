@@ -25,7 +25,6 @@ fn main() {
             jellyfish.width(),
             jellyfish.height(),
         );
-        println!("{}", counter);
 
         thread::sleep(Duration::from_millis(100));
 

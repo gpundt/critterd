@@ -1,9 +1,13 @@
 // attributes/mod.rs
 
 use super::moods::Mood;
-use super::types::CritterType;
+use crate::attributes::types::{
+    CritterElement,
+    CritterType,
+};
 
 pub struct Attributes {
+    pub critter_type: CritterType,
     pub name: String,
     pub age: u64,
     pub max_health: u64,
@@ -24,7 +28,7 @@ pub struct Attributes {
     pub current_defense: u64,
     pub max_speed: u64,
     pub current_speed: u64,
-    pub critter_type: CritterType,
+    pub critter_element: CritterElement,
     pub idle: bool,
     pub is_alive: bool,
 }

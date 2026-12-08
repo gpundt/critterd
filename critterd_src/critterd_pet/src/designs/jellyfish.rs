@@ -2,7 +2,10 @@ use std::fmt;
 use crate::attributes::{
     attributes::Attributes,
     moods::Mood,
-    types::CritterType,
+    types::{
+        CritterType,
+        CritterElement,
+    },
 };
 
 pub struct Jellyfish {
@@ -23,6 +26,7 @@ impl Jellyfish {
             body: String::from(" _._\n(XXX)"),
             legs: String::from("(J)|J"),
             attributes: Attributes {
+                critter_type: CritterType::Jellyfish,
                 name: name,
                 age: 1, 
                 max_health: max_health,
@@ -43,7 +47,7 @@ impl Jellyfish {
                 current_defense: 3,
                 max_speed: 5,
                 current_speed: 5,
-                critter_type: CritterType::Water,
+                critter_element: CritterElement::Water,
                 idle: true,
                 is_alive: true,
             }
