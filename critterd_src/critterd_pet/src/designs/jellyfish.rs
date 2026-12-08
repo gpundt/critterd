@@ -1,22 +1,24 @@
 use std::fmt;
 
+
+
 pub struct Jellyfish {
-    body: String,
-    legs: String,
-    idle: bool,
+    pub body: String,
+    pub legs: String,
+    pub idle: bool,
 }
 
 impl fmt::Display for Jellyfish {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}{}", self.body, self.legs)
+        write!(f, "{}\n{}", self.body, self.legs)
     }
 }
 
 impl Jellyfish {
     pub fn new() -> Self {
         Self {
-            body: String::from(" _._\n(_,_)"),
-            legs: String::from("\n(\\)?\\"),
+            body: String::from(" _._\n(^,^)"),
+            legs: String::from("(J)|J"),
             idle: true,
         }
     }
@@ -45,12 +47,12 @@ impl Jellyfish {
 
 fn translate_character(c: char) -> char {
     match c {
+        '|' => '/',
+        '/' => ')',
+        ')' => 'J',
+        'J' => '(',
         '(' => '\\',
-        '\\' => ')',
-        ')' => '?',
-        '?' => '/',
-        '/' => '!',
-        '!' => '(',
+        '\\' => '|',
         _ => c
     }
 }

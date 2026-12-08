@@ -11,6 +11,11 @@ fn main() {
         println!("{}", jellyfish);
 
         jellyfish.move_legs();
+        println!(
+            "Width: {}, Height: {}",
+            jellyfish.width(),
+            jellyfish.height(),
+        );
 
         thread::sleep(Duration::from_millis(100));
     }
