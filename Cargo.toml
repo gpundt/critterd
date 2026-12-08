@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "critterd_src/critterd",
+    "critterd_src/critterd_pet",
+]
+resolver = "2"

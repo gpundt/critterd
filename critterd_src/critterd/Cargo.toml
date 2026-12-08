@@ -1,0 +1,7 @@
+[package]
+name = "critterd"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+critterd_pet = { path = "../critterd_pet" }
