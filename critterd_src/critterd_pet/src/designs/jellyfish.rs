@@ -1,11 +1,11 @@
 use std::fmt;
-
-
+use super::moods::Mood;
 
 pub struct Jellyfish {
     pub body: String,
     pub legs: String,
     pub idle: bool,
+    pub mood: Mood
 }
 
 impl fmt::Display for Jellyfish {
@@ -17,9 +17,10 @@ impl fmt::Display for Jellyfish {
 impl Jellyfish {
     pub fn new() -> Self {
         Self {
-            body: String::from(" _._\n(^,^)"),
+            body: String::from(" _._\n(XXX)"),
             legs: String::from("(J)|J"),
             idle: true,
+            mood: Mood::Happy,
         }
     }
 
@@ -41,6 +42,23 @@ impl Jellyfish {
             .chars()
             .map(|c| translate_character(c))
             .collect();
+    }
+
+    pub fn face(&self) -> String {
+        match self.mood {
+            Mood::Happy => "^v^".to_string(),
+            Mood::Sad => ">.<".to_string(),
+            Mood::Angry => ".V.".to_string(),
+            Mood::Hungry => "u.u".to_string(),
+            Mood::Annoyed => "-.-".to_string(),
+            Mood::Scared => "0.0".to_string(),
+            Mood::Surprised => "*.*".to_string(),
+        }
+    }
+
+    pub fn render(&self) {
+        println!("{}", self.body.replace("XXX", &self.face()));
+        println!("{}", self.legs);
     }
 
 }
