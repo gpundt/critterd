@@ -1,10 +1,10 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mood {
     Happy,
+    Annoyed,
     Sad,
     Angry,
-    Hungry,
-    Annoyed,
     Scared,
     Surprised,
+    Hungry,
 }

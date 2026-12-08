@@ -1,11 +1,16 @@
 use critterd_pet::designs::{
     jellyfish::Jellyfish,
-    moods::Mood,
 };
+use critterd_pet::attributes::moods::Mood;
 use std::{thread, time::Duration};
 
 fn main() {
-    let mut jellyfish = Jellyfish::new();
+    let mut jellyfish = Jellyfish::new(
+        "Jelly".to_string(),
+        100,
+        10,
+
+    );
     let mut counter = 0;
 
     loop {
@@ -25,12 +30,12 @@ fn main() {
         thread::sleep(Duration::from_millis(100));
 
         match counter {
-            0..=50   => {jellyfish.mood = Mood::Sad},
-            50..=100 => {jellyfish.mood = Mood::Angry},
-            100..=150 => {jellyfish.mood = Mood::Hungry},
-            150..=200 => {jellyfish.mood = Mood::Annoyed},
-            200..=250 => {jellyfish.mood = Mood::Scared},
-            250..=300 => {jellyfish.mood = Mood::Surprised},
+            0..=50   => {jellyfish.attributes.mood = Mood::Sad},
+            50..=100 => {jellyfish.attributes.mood = Mood::Angry},
+            100..=150 => {jellyfish.attributes.mood = Mood::Hungry},
+            150..=200 => {jellyfish.attributes.mood = Mood::Annoyed},
+            200..=250 => {jellyfish.attributes.mood = Mood::Scared},
+            250..=300 => {jellyfish.attributes.mood = Mood::Surprised},
             _ => {},
         }
 
