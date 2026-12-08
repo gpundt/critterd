@@ -2,7 +2,7 @@ use std::fmt;
 use crate::attributes::{
     attributes::Attributes,
     moods::Mood,
-    types::Type,
+    types::CritterType,
 };
 
 pub struct Jellyfish {
@@ -24,7 +24,7 @@ impl Jellyfish {
             legs: String::from("(J)|J"),
             attributes: Attributes {
                 name: name,
-                age_years: 1, 
+                age: 1, 
                 max_health: max_health,
                 current_health: max_health,
                 weight_lbs: weight_lbs,
@@ -33,7 +33,7 @@ impl Jellyfish {
                 max_scare: 100,
                 current_scare: 100,
                 max_surprise: 100,
-                current_surprise: 100
+                current_surprise: 100,
                 max_hunger: 150,
                 current_hunger: 150,
                 mood: Mood::Happy,
@@ -43,7 +43,7 @@ impl Jellyfish {
                 current_defense: 3,
                 max_speed: 5,
                 current_speed: 5,
-                critter_type: Type::Water,
+                critter_type: CritterType::Water,
                 idle: true,
                 is_alive: true,
             }
@@ -64,13 +64,22 @@ impl Jellyfish {
     }
 
     pub fn move_legs(&mut self) {
-        self.legs = self.legs
+        if self.attributes.is_alive {
+            self.legs = self.legs
             .chars()
             .map(|c| translate_character(c))
             .collect();
+        } else {
+            self.legs = String::from("/|/\\(")
+        }
+        
     }
 
     pub fn face(&self) -> String {
+        if !self.attributes.is_alive {
+            return "X.X".to_string();
+        }
+
         match self.attributes.mood {
             Mood::Happy => "^v^".to_string(),
             Mood::Annoyed => "-.-".to_string(),
@@ -80,6 +89,7 @@ impl Jellyfish {
             Mood::Hungry => "u.u".to_string(),
             Mood::Surprised => "*.*".to_string(),
         }
+
     }
 
     pub fn render(&self) {

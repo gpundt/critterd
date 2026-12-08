@@ -36,7 +36,7 @@ fn main() {
             150..=200 => {jellyfish.attributes.mood = Mood::Annoyed},
             200..=250 => {jellyfish.attributes.mood = Mood::Scared},
             250..=300 => {jellyfish.attributes.mood = Mood::Surprised},
-            _ => {},
+            _ => {jellyfish.attributes.lose_health(5000)},
         }
 
         counter += 1

@@ -1,7 +1,7 @@
 // attributes/mod.rs
 
-use crate::attributes::moods::Mood;
-use crate::attributes::types::{AttributeType, CritterType}; // ← fixed import
+use super::moods::Mood;
+use super::types::CritterType;
 
 pub struct Attributes {
     pub name: String,
@@ -24,7 +24,7 @@ pub struct Attributes {
     pub current_defense: u64,
     pub max_speed: u64,
     pub current_speed: u64,
-    pub critter_type: CritterType, // ← fixed type name
+    pub critter_type: CritterType,
     pub idle: bool,
     pub is_alive: bool,
 }
@@ -34,173 +34,188 @@ impl Attributes {
         self.name = new_name;
     }
 
-    pub fn gain_attribute_value(&mut self, attribute: AttributeType, amount: u64) {
-        match attribute {
-            AttributeType::Age => self.age = self.age.saturating_add(amount),
-
-            AttributeType::MaxHealth => {
-                self.max_health = self.max_health.saturating_add(amount);
-            }
-            AttributeType::CurrentHealth => {
-                self.current_health = self.current_health
-                    .saturating_add(amount)
-                    .min(self.max_health); // ← clamp to max
-                self.sync_alive();
-            }
-
-            AttributeType::WeightLBS => {
-                self.weight_lbs = self.weight_lbs.saturating_add(amount);
-            }
-
-            AttributeType::MaxHappiness => {
-                self.max_happiness = self.max_happiness.saturating_add(amount);
-            }
-            AttributeType::CurrentHappiness => {
-                self.current_happiness = self.current_happiness
-                    .saturating_add(amount)
-                    .min(self.max_happiness);
-            }
-
-            AttributeType::MaxScare => {
-                self.max_scare = self.max_scare.saturating_add(amount);
-            }
-            AttributeType::CurrentScare => {
-                self.current_scare = self.current_scare
-                    .saturating_add(amount)
-                    .min(self.max_scare);
-            }
-
-            AttributeType::MaxSurprise => {
-                self.max_surprise = self.max_surprise.saturating_add(amount);
-            }
-            AttributeType::CurrentSurprise => {
-                self.current_surprise = self.current_surprise
-                    .saturating_add(amount)
-                    .min(self.max_surprise);
-            }
-
-            AttributeType::MaxHunger => {
-                self.max_hunger = self.max_hunger.saturating_add(amount);
-            }
-            AttributeType::CurrentHunger => {
-                self.current_hunger = self.current_hunger
-                    .saturating_add(amount)
-                    .min(self.max_hunger);
-            }
-
-            AttributeType::MaxAttack => {
-                self.max_attack = self.max_attack.saturating_add(amount);
-            }
-            AttributeType::CurrentAttack => {
-                self.current_attack = self.current_attack
-                    .saturating_add(amount)
-                    .min(self.max_attack);
-            }
-
-            AttributeType::MaxDefense => {
-                self.max_defense = self.max_defense.saturating_add(amount);
-            }
-            AttributeType::CurrentDefense => {
-                self.current_defense = self.current_defense
-                    .saturating_add(amount)
-                    .min(self.max_defense);
-            }
-
-            AttributeType::MaxSpeed => {
-                self.max_speed = self.max_speed.saturating_add(amount);
-            }
-            AttributeType::CurrentSpeed => {
-                self.current_speed = self.current_speed
-                    .saturating_add(amount)
-                    .min(self.max_speed);
-            }
-
-            // Idle is a bool — not applicable to numeric gain/lose
-            // Manipulate self.idle directly where needed
-            AttributeType::Idle => {}
-        }
+    // ──── Health ───────────────────────────────
+    pub fn gain_health(&mut self, amount: u64) {
+        self.current_health = self.current_health
+            .saturating_add(amount)
+            .min(self.max_health);
+        self.sync_alive();
     }
 
-    pub fn lose_attribute_value(&mut self, attribute: AttributeType, amount: u64) {
-        match attribute {
-            AttributeType::Age => self.age = self.age.saturating_sub(amount),
-
-            AttributeType::MaxHealth => {
-                self.max_health = self.max_health.saturating_sub(amount);
-                // If max drops below current, pull current down with it
-                self.current_health = self.current_health.min(self.max_health);
-                self.sync_alive();
-            }
-            AttributeType::CurrentHealth => {
-                self.current_health = self.current_health.saturating_sub(amount);
-                self.sync_alive();
-            }
-
-            AttributeType::WeightLBS => {
-                self.weight_lbs = self.weight_lbs.saturating_sub(amount);
-            }
-
-            AttributeType::MaxHappiness => {
-                self.max_happiness = self.max_happiness.saturating_sub(amount);
-                self.current_happiness = self.current_happiness.min(self.max_happiness);
-            }
-            AttributeType::CurrentHappiness => {
-                self.current_happiness = self.current_happiness.saturating_sub(amount);
-            }
-
-            AttributeType::MaxScare => {
-                self.max_scare = self.max_scare.saturating_sub(amount);
-                self.current_scare = self.current_scare.min(self.max_scare);
-            }
-            AttributeType::CurrentScare => {
-                self.current_scare = self.current_scare.saturating_sub(amount);
-            }
-
-            AttributeType::MaxSurprise => {
-                self.max_surprise = self.max_surprise.saturating_sub(amount);
-                self.current_surprise = self.current_surprise.min(self.max_surprise);
-            }
-            AttributeType::CurrentSurprise => {
-                self.current_surprise = self.current_surprise.saturating_sub(amount);
-            }
-
-            AttributeType::MaxHunger => {
-                self.max_hunger = self.max_hunger.saturating_sub(amount);
-                self.current_hunger = self.current_hunger.min(self.max_hunger);
-            }
-            AttributeType::CurrentHunger => {
-                self.current_hunger = self.current_hunger.saturating_sub(amount);
-            }
-
-            AttributeType::MaxAttack => {
-                self.max_attack = self.max_attack.saturating_sub(amount);
-                self.current_attack = self.current_attack.min(self.max_attack);
-            }
-            AttributeType::CurrentAttack => {
-                self.current_attack = self.current_attack.saturating_sub(amount);
-            }
-
-            AttributeType::MaxDefense => {
-                self.max_defense = self.max_defense.saturating_sub(amount);
-                self.current_defense = self.current_defense.min(self.max_defense);
-            }
-            AttributeType::CurrentDefense => {
-                self.current_defense = self.current_defense.saturating_sub(amount);
-            }
-
-            AttributeType::MaxSpeed => {
-                self.max_speed = self.max_speed.saturating_sub(amount);
-                self.current_speed = self.current_speed.min(self.max_speed);
-            }
-            AttributeType::CurrentSpeed => {
-                self.current_speed = self.current_speed.saturating_sub(amount);
-            }
-
-            AttributeType::Idle => {}
-        }
+    pub fn lose_health(&mut self, amount: u64) {
+        self.current_health = self.current_health.saturating_sub(amount);
+        self.sync_alive();
     }
 
-    // Keeps is_alive in sync with current_health automatically
+    pub fn gain_max_health(&mut self, amount: u64) {
+        self.max_health = self.max_health.saturating_add(amount);
+    }
+
+    pub fn lose_max_health(&mut self, amount: u64) {
+        self.max_health = self.max_health.saturating_sub(amount);
+        self.current_health = self.current_health.min(self.max_health);
+        self.sync_alive();
+    }
+
+    // ──── Happiness ───────────────────────────────
+    pub fn gain_happiness(&mut self, amount: u64) {
+        self.current_happiness = self.current_happiness
+            .saturating_add(amount)
+            .min(self.max_happiness);
+    }
+
+    pub fn lose_happiness(&mut self, amount: u64) {
+        self.current_happiness = self.current_happiness.saturating_sub(amount);
+    }
+
+    pub fn gain_max_happiness(&mut self, amount: u64) {
+        self.max_happiness = self.max_happiness.saturating_add(amount);
+    }
+
+    pub fn lose_max_happiness(&mut self, amount: u64) {
+        self.max_happiness = self.max_happiness.saturating_sub(amount);
+        self.current_happiness = self.current_happiness.min(self.max_happiness);
+    }
+
+    // ──── Scare ───────────────────────────────
+    pub fn gain_scare(&mut self, amount: u64) {
+        self.current_scare = self.current_scare
+            .saturating_add(amount)
+            .min(self.max_scare);
+    }
+
+    pub fn lose_scare(&mut self, amount: u64) {
+        self.current_scare = self.current_scare.saturating_sub(amount);
+    }
+
+    pub fn gain_max_scare(&mut self, amount: u64) {
+        self.max_scare = self.max_scare.saturating_add(amount);
+    }
+
+    pub fn lose_max_scare(&mut self, amount: u64) {
+        self.max_scare = self.max_scare.saturating_sub(amount);
+        self.current_scare = self.current_scare.min(self.max_scare);
+    }
+
+    // ──── Surprise ───────────────────────────────
+    pub fn gain_surprise(&mut self, amount: u64) {
+        self.current_surprise = self.current_surprise
+            .saturating_add(amount)
+            .min(self.max_surprise);
+    }
+
+    pub fn lose_surprise(&mut self, amount: u64) {
+        self.current_surprise = self.current_surprise.saturating_sub(amount);
+    }
+
+    pub fn gain_max_surprise(&mut self, amount: u64) {
+        self.max_surprise = self.max_surprise.saturating_add(amount);
+    }
+
+    pub fn lose_max_surprise(&mut self, amount: u64) {
+        self.max_surprise = self.max_surprise.saturating_sub(amount);
+        self.current_surprise = self.current_surprise.min(self.max_surprise);
+    }
+
+    // ──── Hunger ───────────────────────────────
+    pub fn gain_hunger(&mut self, amount: u64) {
+        self.current_hunger = self.current_hunger
+            .saturating_add(amount)
+            .min(self.max_hunger);
+    }
+
+    pub fn lose_hunger(&mut self, amount: u64) {
+        self.current_hunger = self.current_hunger.saturating_sub(amount);
+    }
+
+    pub fn gain_max_hunger(&mut self, amount: u64) {
+        self.max_hunger = self.max_hunger.saturating_add(amount);
+    }
+
+    pub fn lose_max_hunger(&mut self, amount: u64) {
+        self.max_hunger = self.max_hunger.saturating_sub(amount);
+        self.current_hunger = self.current_hunger.min(self.max_hunger);
+    }
+
+    // ──── Attack ───────────────────────────────
+    pub fn gain_attack(&mut self, amount: u64) {
+        self.current_attack = self.current_attack
+            .saturating_add(amount)
+            .min(self.max_attack);
+    }
+
+    pub fn lose_attack(&mut self, amount: u64) {
+        self.current_attack = self.current_attack.saturating_sub(amount);
+    }
+
+    pub fn gain_max_attack(&mut self, amount: u64) {
+        self.max_attack = self.max_attack.saturating_add(amount);
+    }
+
+    pub fn lose_max_attack(&mut self, amount: u64) {
+        self.max_attack = self.max_attack.saturating_sub(amount);
+        self.current_attack = self.current_attack.min(self.max_attack);
+    }
+
+    // ──── Defense ───────────────────────────────
+    pub fn gain_defense(&mut self, amount: u64) {
+        self.current_defense = self.current_defense
+            .saturating_add(amount)
+            .min(self.max_defense);
+    }
+
+    pub fn lose_defense(&mut self, amount: u64) {
+        self.current_defense = self.current_defense.saturating_sub(amount);
+    }
+
+    pub fn gain_max_defense(&mut self, amount: u64) {
+        self.max_defense = self.max_defense.saturating_add(amount);
+    }
+
+    pub fn lose_max_defense(&mut self, amount: u64) {
+        self.max_defense = self.max_defense.saturating_sub(amount);
+        self.current_defense = self.current_defense.min(self.max_defense);
+    }
+
+    // ──── Speed ───────────────────────────────
+    pub fn gain_speed(&mut self, amount: u64) {
+        self.current_speed = self.current_speed
+            .saturating_add(amount)
+            .min(self.max_speed);
+    }
+
+    pub fn lose_speed(&mut self, amount: u64) {
+        self.current_speed = self.current_speed.saturating_sub(amount);
+    }
+
+    pub fn gain_max_speed(&mut self, amount: u64) {
+        self.max_speed = self.max_speed.saturating_add(amount);
+    }
+
+    pub fn lose_max_speed(&mut self, amount: u64) {
+        self.max_speed = self.max_speed.saturating_sub(amount);
+        self.current_speed = self.current_speed.min(self.max_speed);
+    }
+
+    // ──── Age ───────────────────────────────
+    pub fn gain_age(&mut self, amount: u64) {
+        self.age = self.age.saturating_add(amount);
+    }
+
+    pub fn lose_age(&mut self, amount: u64) {
+        self.age = self.age.saturating_sub(amount);
+    }
+
+    // ──── Weight ───────────────────────────────
+    pub fn gain_weight(&mut self, amount: u64) {
+        self.weight_lbs = self.weight_lbs.saturating_add(amount);
+    }
+
+    pub fn lose_weight(&mut self, amount: u64) {
+        self.weight_lbs = self.weight_lbs.saturating_sub(amount);
+    }
+
+    // ──── Private Helpers ───────────────────────────────
     fn sync_alive(&mut self) {
         self.is_alive = self.current_health > 0;
     }

@@ -8,3 +8,4 @@ pub enum Mood {
     Surprised,
     Hungry,
 }
+
