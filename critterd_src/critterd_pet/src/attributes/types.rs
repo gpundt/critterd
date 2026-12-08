@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Type {
+pub enum CritterType {
     Fire,
     Water,
     Ice,
@@ -7,5 +7,27 @@ pub enum Type {
     Death,
     Lightning,
     Rock,
-    
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AttributeType {
+    Age,
+    MaxHealth,
+    CurrentHealth,
+    WeightLBS,
+    MaxHappiness,
+    CurrentHappiness,
+    MaxScare,
+    CurrentScare,
+    MaxSurprise,
+    CurrentSurprise,
+    MaxHunger,
+    CurrentHunger,
+    MaxAttack,
+    CurrentAttack,
+    MaxDefense,
+    CurrentDefense,
+    MaxSpeed,
+    CurrentSpeed,
+    Idle,
 }

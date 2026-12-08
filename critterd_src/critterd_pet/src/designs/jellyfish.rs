@@ -18,25 +18,34 @@ impl fmt::Display for Jellyfish {
 }
 
 impl Jellyfish {
-    pub fn new(name: String, health: u64, weight_lbs: u64) -> Self {
+    pub fn new(name: String, max_health: u64, weight_lbs: u64) -> Self {
         Self {
             body: String::from(" _._\n(XXX)"),
             legs: String::from("(J)|J"),
             attributes: Attributes {
                 name: name,
-                age: 1,
-                health: health,
+                age_years: 1, 
+                max_health: max_health,
+                current_health: max_health,
                 weight_lbs: weight_lbs,
-                happiness: 1.0,
-                scare: 0.0,
-                surprise: 0.0,
-                hunger: 1.0,
+                max_happiness: 100,
+                current_happiness: 100,
+                max_scare: 100,
+                current_scare: 100,
+                max_surprise: 100,
+                current_surprise: 100
+                max_hunger: 150,
+                current_hunger: 150,
                 mood: Mood::Happy,
-                attack: 10,
-                defense: 3,
-                speed: 5,
+                max_attack: 10,
+                current_attack: 10,
+                max_defense: 3,
+                current_defense: 3,
+                max_speed: 5,
+                current_speed: 5,
                 critter_type: Type::Water,
                 idle: true,
+                is_alive: true,
             }
         }
     }
@@ -66,7 +75,7 @@ impl Jellyfish {
             Mood::Happy => "^v^".to_string(),
             Mood::Annoyed => "-.-".to_string(),
             Mood::Sad => ">.<".to_string(),
-            Mood::Angry => "oVo".to_string(),
+            Mood::Angry => ".V.".to_string(),
             Mood::Scared => "0.0".to_string(),
             Mood::Hungry => "u.u".to_string(),
             Mood::Surprised => "*.*".to_string(),
