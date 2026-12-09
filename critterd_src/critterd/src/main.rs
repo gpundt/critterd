@@ -8,7 +8,8 @@ use critterd_pet::designs::jellyfish::Jellyfish;
 use std::{thread, time::Duration};
 use world::world::{World, WorldType};
 
-fn main() {
+#[tokio::main]
+async fn main() {
     let mut jellyfish1 = Jellyfish::new("Jelly".to_string(), 100, 10);
     let mut jellyfish2 = Jellyfish::new("Jelly".to_string(), 100, 10);
 
@@ -17,7 +18,7 @@ fn main() {
     app.add_critter(Box::new(jellyfish1));
     app.add_critter(Box::new(jellyfish2));
 
-    app.run(&mut terminal);
+    let _ = app.run(&mut terminal, 100).await;
     ratatui::restore();
 
     // let mut counter = 0;

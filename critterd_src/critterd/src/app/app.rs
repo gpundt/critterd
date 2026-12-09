@@ -1,6 +1,6 @@
 use crate::world::world::World;
 use critterd_pet::critter::critter::Critter;
-use crossterm::event::{self, Event, KeyCode, KeyEventKind};
+use crossterm::event::{self, Event, EventStream, KeyCode, KeyEventKind};
 use ratatui::{
     DefaultTerminal, Frame,
     style::Stylize,
@@ -8,6 +8,10 @@ use ratatui::{
     widgets::{Block, Paragraph},
 };
 use std::io;
+
+use futures::StreamExt;
+use std::time::Duration;
+use tokio::time::interval;
 
 pub enum AppMode {
     Interactive,
@@ -36,10 +40,25 @@ impl App {
         self.critters.push(critter);
     }
 
-    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
+    pub async fn run(&mut self, terminal: &mut DefaultTerminal, tick_ms: u64) -> io::Result<()> {
+        let mut reader = EventStream::new();
+        let mut ticker = interval(Duration::from_millis(tick_ms));
+
         while !self.exit {
-            terminal.draw(|frame| self.draw(frame))?;
-            self.handle_events()?;
+            tokio::select! {
+                // Ticker updates view
+                _ = ticker.tick() => {
+                    terminal.draw(|frame| self.draw(frame))?;
+                    for critter in &mut self.critters {
+                        critter.update();
+                    }
+                },
+
+                // Non-blocking read of user input events
+                Some(Ok(event)) = reader.next() => {
+                    self.handle_events(event)?;
+                }
+            }
         }
         Ok(())
     }
@@ -59,13 +78,10 @@ impl App {
         frame.render_widget(text, frame.area());
     }
 
-    fn handle_events(&mut self) -> io::Result<()> {
-        if let Event::Key(key_event) = event::read()? {
-            if key_event.kind == KeyEventKind::Press {
-                match key_event.code {
-                    KeyCode::Char('q') => self.exit = true,
-                    _ => {}
-                }
+    fn handle_events(&mut self, event: Event) -> io::Result<()> {
+        if let Event::Key(key) = event {
+            if key.code == KeyCode::Char('q') {
+                self.exit = true;
             }
         }
         Ok(())

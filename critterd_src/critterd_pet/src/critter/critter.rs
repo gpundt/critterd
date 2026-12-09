@@ -17,6 +17,7 @@ pub trait Critter: std::fmt::Debug + std::fmt::Display {
 
     // Method to render this individual critter
     fn render(&mut self);
+    fn update(&mut self);
 
     fn attributes(&self) -> &Attributes;
     fn attributes_mut(&mut self) -> &mut Attributes;

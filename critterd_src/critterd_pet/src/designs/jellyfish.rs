@@ -110,6 +110,10 @@ impl Critter for Jellyfish {
         println!("{}", self.body.replace("XXX", &self.face()));
         println!("{}", self.legs);
     }
+
+    fn update(&mut self) {
+        self.move_legs();
+    }
 }
 
 fn translate_character(c: char) -> char {
