@@ -9,11 +9,13 @@ use std::{thread, time::Duration};
 use world::world::{World, WorldType};
 
 fn main() {
-    let mut jellyfish = Jellyfish::new("Jelly".to_string(), 100, 10);
+    let mut jellyfish1 = Jellyfish::new("Jelly".to_string(), 100, 10);
+    let mut jellyfish2 = Jellyfish::new("Jelly".to_string(), 100, 10);
 
     let mut terminal = ratatui::init();
     let mut app = App::new(AppMode::Interactive, World::new(WorldType::Ocean));
-    app.add_critter(Box::new(jellyfish));
+    app.add_critter(Box::new(jellyfish1));
+    app.add_critter(Box::new(jellyfish2));
 
     app.run(&mut terminal);
     ratatui::restore();
