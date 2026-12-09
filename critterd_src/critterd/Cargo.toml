@@ -5,3 +5,5 @@ edition = "2024"
 
 [dependencies]
 critterd_pet = { path = "../critterd_pet" }
+crossterm = "0.29.0"
+ratatui = "0.30.2"

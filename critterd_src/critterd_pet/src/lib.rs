@@ -1,2 +1,3 @@
-pub mod designs;
 pub mod attributes;
+pub mod critter;
+pub mod designs;

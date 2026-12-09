@@ -1,17 +1,15 @@
-use std::fmt;
 use crate::attributes::{
     attributes::Attributes,
     moods::Mood,
-    types::{
-        CritterType,
-        CritterElement,
-    },
+    types::{CritterElement, CritterType},
 };
+use crate::critter::critter::Critter;
+use std::fmt;
 
 pub struct Jellyfish {
     pub body: String,
     pub legs: String,
-    pub attributes: Attributes,
+    attributes: Attributes,
 }
 
 impl fmt::Display for Jellyfish {
@@ -21,14 +19,24 @@ impl fmt::Display for Jellyfish {
 }
 
 impl Jellyfish {
-    pub fn new(name: String, max_health: u64, weight_lbs: u64) -> Self {
+    pub fn move_legs(&mut self) {
+        if self.attributes.is_alive {
+            self.legs = self.legs.chars().map(|c| translate_character(c)).collect();
+        } else {
+            self.legs = String::from("/|/\\)")
+        }
+    }
+}
+
+impl Critter for Jellyfish {
+    fn new(name: String, max_health: u64, weight_lbs: u64) -> Self {
         Self {
             body: String::from(" _._\n(XXX)"),
             legs: String::from("(J)|J"),
             attributes: Attributes {
                 critter_type: CritterType::Jellyfish,
                 name: name,
-                age: 1, 
+                age: 1,
                 max_health: max_health,
                 current_health: max_health,
                 weight_lbs: weight_lbs,
@@ -50,11 +58,19 @@ impl Jellyfish {
                 critter_element: CritterElement::Water,
                 idle: true,
                 is_alive: true,
-            }
+            },
         }
     }
 
-    pub fn width(&self) -> usize {
+    fn attributes(&self) -> &Attributes {
+        &self.attributes
+    }
+
+    fn attributes_mut(&mut self) -> &mut Attributes {
+        &mut self.attributes
+    }
+
+    fn width(&self) -> usize {
         [&self.body, &self.legs]
             .into_iter()
             .flat_map(|field| field.lines())
@@ -63,23 +79,11 @@ impl Jellyfish {
             .unwrap_or(0)
     }
 
-    pub fn height(&self) -> usize {
+    fn height(&self) -> usize {
         self.body.lines().count() + self.legs.lines().count()
     }
 
-    pub fn move_legs(&mut self) {
-        if self.attributes.is_alive {
-            self.legs = self.legs
-            .chars()
-            .map(|c| translate_character(c))
-            .collect();
-        } else {
-            self.legs = String::from("/|/\\(")
-        }
-        
-    }
-
-    pub fn face(&self) -> String {
+    fn face(&self) -> String {
         if !self.attributes.is_alive {
             return "X.X".to_string();
         }
@@ -93,14 +97,13 @@ impl Jellyfish {
             Mood::Hungry => "u.u".to_string(),
             Mood::Surprised => "*.*".to_string(),
         }
-
     }
 
-    pub fn render(&self) {
+    fn render(&mut self) {
+        self.move_legs();
         println!("{}", self.body.replace("XXX", &self.face()));
         println!("{}", self.legs);
     }
-
 }
 
 fn translate_character(c: char) -> char {
@@ -111,6 +114,6 @@ fn translate_character(c: char) -> char {
         'J' => '(',
         '(' => '\\',
         '\\' => '|',
-        _ => c
+        _ => c,
     }
 }

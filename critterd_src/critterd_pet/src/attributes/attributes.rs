@@ -1,10 +1,7 @@
 // attributes/mod.rs
 
 use super::moods::Mood;
-use crate::attributes::types::{
-    CritterElement,
-    CritterType,
-};
+use crate::attributes::types::{CritterElement, CritterType};
 
 pub struct Attributes {
     pub critter_type: CritterType,
@@ -40,7 +37,8 @@ impl Attributes {
 
     // ──── Health ───────────────────────────────
     pub fn gain_health(&mut self, amount: u64) {
-        self.current_health = self.current_health
+        self.current_health = self
+            .current_health
             .saturating_add(amount)
             .min(self.max_health);
         self.sync_alive();
@@ -63,7 +61,8 @@ impl Attributes {
 
     // ──── Happiness ───────────────────────────────
     pub fn gain_happiness(&mut self, amount: u64) {
-        self.current_happiness = self.current_happiness
+        self.current_happiness = self
+            .current_happiness
             .saturating_add(amount)
             .min(self.max_happiness);
     }
@@ -83,7 +82,8 @@ impl Attributes {
 
     // ──── Scare ───────────────────────────────
     pub fn gain_scare(&mut self, amount: u64) {
-        self.current_scare = self.current_scare
+        self.current_scare = self
+            .current_scare
             .saturating_add(amount)
             .min(self.max_scare);
     }
@@ -103,7 +103,8 @@ impl Attributes {
 
     // ──── Surprise ───────────────────────────────
     pub fn gain_surprise(&mut self, amount: u64) {
-        self.current_surprise = self.current_surprise
+        self.current_surprise = self
+            .current_surprise
             .saturating_add(amount)
             .min(self.max_surprise);
     }
@@ -123,7 +124,8 @@ impl Attributes {
 
     // ──── Hunger ───────────────────────────────
     pub fn gain_hunger(&mut self, amount: u64) {
-        self.current_hunger = self.current_hunger
+        self.current_hunger = self
+            .current_hunger
             .saturating_add(amount)
             .min(self.max_hunger);
     }
@@ -143,7 +145,8 @@ impl Attributes {
 
     // ──── Attack ───────────────────────────────
     pub fn gain_attack(&mut self, amount: u64) {
-        self.current_attack = self.current_attack
+        self.current_attack = self
+            .current_attack
             .saturating_add(amount)
             .min(self.max_attack);
     }
@@ -163,7 +166,8 @@ impl Attributes {
 
     // ──── Defense ───────────────────────────────
     pub fn gain_defense(&mut self, amount: u64) {
-        self.current_defense = self.current_defense
+        self.current_defense = self
+            .current_defense
             .saturating_add(amount)
             .min(self.max_defense);
     }
@@ -183,7 +187,8 @@ impl Attributes {
 
     // ──── Speed ───────────────────────────────
     pub fn gain_speed(&mut self, amount: u64) {
-        self.current_speed = self.current_speed
+        self.current_speed = self
+            .current_speed
             .saturating_add(amount)
             .min(self.max_speed);
     }
