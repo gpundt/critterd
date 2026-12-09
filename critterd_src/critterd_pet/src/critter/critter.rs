@@ -1,10 +1,13 @@
 use crate::attributes::attributes::Attributes;
 // Defines required methods for all Critters
-pub trait Critter {
+
+pub trait Critter: std::fmt::Debug + std::fmt::Display {
     fn face(&self) -> String;
 
     // Method to create a new instance of the critter
-    fn new(name: String, max_health: u64, weight_lbs: u64) -> Self;
+    fn new(name: String, max_health: u64, weight_lbs: u64) -> Self
+    where
+        Self: Sized;
 
     // Method to get the width of the critter
     fn width(&self) -> usize;

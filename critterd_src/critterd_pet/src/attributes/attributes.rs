@@ -3,6 +3,7 @@
 use super::moods::Mood;
 use crate::attributes::types::{CritterElement, CritterType};
 
+#[derive(Debug)]
 pub struct Attributes {
     pub critter_type: CritterType,
     pub name: String,

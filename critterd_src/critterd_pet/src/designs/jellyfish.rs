@@ -6,6 +6,7 @@ use crate::attributes::{
 use crate::critter::critter::Critter;
 use std::fmt;
 
+#[derive(Debug)]
 pub struct Jellyfish {
     pub body: String,
     pub legs: String,
@@ -14,7 +15,12 @@ pub struct Jellyfish {
 
 impl fmt::Display for Jellyfish {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}\n{}", self.body, self.legs)
+        write!(
+            f,
+            "{}\n{}",
+            self.body.replace("XXX", &self.face()),
+            self.legs
+        )
     }
 }
 
